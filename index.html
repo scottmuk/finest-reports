@@ -474,9 +474,9 @@
     /* ===== Monthly report for sales staff ===== */
     .cr-platform.press { background: #B8462C; }
     .ms-offices { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 36px; }
-    .ms-office { min-height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid #2B5E5A; background: transparent; color: #D7DED9; font: 700 13px 'Manrope', system-ui, sans-serif; cursor: pointer; }
+    .ms-office { min-height: 44px; padding: 0 16px; border-radius: 20px; border: 1px solid #2B5E5A; background: transparent; color: #D7DED9; font: 700 13px 'Manrope', system-ui, sans-serif; cursor: pointer; }
     .ms-office:hover { background: rgba(255,255,255,0.06); }
-    .ms-office.on { background: #E7755C; border-color: #E7755C; color: #002A29; }
+    .ms-office.on { background: #F3EFE8; border-color: #F3EFE8; color: #002A29; }
     .ms-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
     .ms-card { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
     .ms-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -723,6 +723,68 @@
       .cr-section, .cr-card, .cr-upcoming { break-inside: avoid; }
       .cr-chart-box canvas { width: 100% !important; height: 100% !important; }
       .cr-main { gap: 32px; }
+    }
+    /* Shared staff checks and client posts */
+    .cr-check .cr-top { padding-top: 16px; }
+    .cr-check .cr-notice { padding: 14px 0 !important; }
+    .cr-check .cr-title { font-size: 32px; }
+    .cr-check .cr-main { padding-top: 18px; }
+    .sc-jump { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .sc-jump .sc-b { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: #0E2524; }
+    .sc-box :is(select, input, textarea), .sc-office-select { font-size: 16px; min-height: 44px; min-width: 0; max-width: 100%; box-sizing: border-box; }
+    .sc-form :is(input, textarea, select) { width: 100%; }
+    .sc-form label { display: grid; gap: 6px; font-size: 14px; letter-spacing: normal; text-transform: none; min-width: 0; }
+    .sc-form label > * { letter-spacing: normal; text-transform: none; }
+    .sc-office-select { display: none; }
+    .sc-box { overflow-wrap: anywhere; border-color: #D5CCBE; }
+    .sc-box .sc-also .sc-group em { display: block; }
+    .sc-wait { color: #68450A; background: #FFF1D1; }
+    .sc-done { background: #E3F1EA; }
+    .sc-done, .sc-wait { padding: 6px 9px; border-radius: 8px; }
+    .sc-box .sc-home .sc-editing { color: #0E2524; }
+    .sc-o.on, .ss-flag.on { background: #F3EFE8; border-color: #0B3D3A; color: #002A29; box-shadow: inset 0 0 0 1px #0B3D3A; }
+    .cr a.ss-home, .cr-client .cr-post-link, .cr .cr-read { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; max-width: 100%; overflow-wrap: anywhere; }
+    .cr-client .cr-post-link { justify-content: center; font-size: 14px; font-weight: 800; color: #0B3D3A; text-decoration: underline; }
+    .cr .cr-read { margin-left: 4px; border: 0; background: none; padding: 0; text-decoration: underline; font: inherit; color: #0B3D3A; cursor: pointer; }
+    .cr-client .cr-post-row .cr-caption { min-width: 0; color: #0E2524; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
+    .cr-client .cr-post-row .cr-platform { background: #F3EFE8; color: #0E2524; overflow-wrap: anywhere; }
+    .cr-client .cr-post-row .cr-post-date { color: #3D5652; }
+    .cr-client :is(button, summary, a), .cr-check :is(button, input, select, textarea, summary, a) { min-height: 44px; min-width: 44px; }
+    .cr .cr-hero :focus-visible { outline: 2px solid #F3EFE8; outline-offset: 2px; }
+    .cr .cr-main :focus-visible { outline: 2px solid #002A29; outline-offset: 2px; }
+    @media (max-width: 700px) {
+      .cr-check .cr-top { flex-wrap: nowrap; }
+      .cr-check .cr-top > div { min-width: 0; }
+      .cr-check .cr-top svg { max-width: 100%; height: auto; }
+      .cr-check .cr-actions { flex: none; }
+      .cr-check .cr-top .cr-logo-sub { display: none; }
+      .cr-check .cr-notice .cr-headline { display: none; }
+      .cr-check .cr-title { font-size: 26px; }
+      .cr-check .ms-offices { display: none; }
+      .cr-check .sc-office-select { display: block; width: 100%; border-radius: 10px; color: #002A29; background: #F3EFE8; padding: 8px; }
+      .cr-check .cr-wrap { padding-left: 14px; padding-right: 14px; }
+      .cr-check .cr-hero .cr-wrap { padding-bottom: 14px; }
+      .sc-box { padding: 14px; }
+      .sc-head { gap: 6px; }
+      .sc-hint, .sc-box .cr-muted { line-height: 1.4; margin: 10px 0; }
+      .sc-head .cr-h2 { font-size: 24px; }
+      .sc-prog { width: 100%; text-align: left; font-size: 15px; }
+      .sc-prog b { display: inline; font: inherit; font-weight: 800; margin-right: 4px; }
+      .sc-bar, .sc-who :is(select, input) { width: 100%; }
+      .sc-who { gap: 4px; }
+      .sc-home, .sc-two { grid-template-columns: minmax(0, 1fr); }
+      .sc-acts .sc-b { flex: 1 1 auto; }
+      .sc-form .sc-editing { position: sticky; top: 0; padding: 8px 0; background: #FBF9F5; z-index: 1; }
+      .cr-client .cr-post-row .cr-caption { grid-area: text; }
+      .cr-client .cr-post-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "plat date" "text text" "reach inter" "link link"; padding: 12px; }
+      .cr-client .cr-post-link { border: 1px solid #B8C9C5; border-radius: 12px; }
+      .cr-client .cr-post-fig { overflow-wrap: anywhere; }
+      .cr-client .cr-hero-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media print {
+      .cr .cr-read, .sc-jump { display: none; }
+      .cr-caption [hidden] { display: inline !important; }
+      .cr-post-row.cr-more-post { display: grid !important; }
     }
   </style>
 </head>
@@ -1940,7 +2002,7 @@
       var image = crSafeUrl(report.propertyImage);
       var html = '';
 
-      html += '<div class="cr">';
+      html += '<div class="cr cr-client">';
       html += '<header class="cr-hero"><div class="cr-wrap">';
       html += '<div class="cr-top"><div>' + CR_LOGO_SVG + '<div class="cr-logo-sub" style="margin-top:10px;">Your marketing report</div></div>';
       html += '<div class="cr-actions"><button type="button" class="cr-btn" onclick="window.print()">Save as PDF</button>';
@@ -1948,7 +2010,7 @@
       html += '</div></div>';
       html += '<div class="cr-hero-grid"><div class="cr-hero-text">';
       html += '<div class="cr-pills">';
-      if (report.rangeLabel) html += '<span class="cr-pill accent">' + crEsc(report.rangeLabel) + '</span>';
+      if (report.rangeLabel) html += '<span class="cr-pill">' + crEsc(report.rangeLabel) + '</span>';
       var statusPrice = [report.statusLabel, report.priceLabel].filter(Boolean).join(' · ');
       if (statusPrice) html += '<span class="cr-pill">' + crEsc(statusPrice) + '</span>';
       html += '</div>';
@@ -2043,11 +2105,13 @@
           html += '<div class="cr-post-row' + (idx >= 8 ? ' cr-hidden cr-more-post' : '') + '">';
           html += '<span class="cr-platform ' + crEsc(s.key || '') + '">' + crEsc(s.platform) + '</span>';
           html += '<span class="cr-post-date num">' + crEsc(s.date || '') + '</span>';
-          // Long captions end in "…" (CSS ellipsis); the full caption shows on hover.
-          html += '<span class="cr-post-text" title="' + crEsc(text) + '">' + crEsc(text) + '</span>';
+          var chars = Array.from(text), extra = chars.length > 135;
+          html += '<div class="cr-caption">' + crEsc(chars.slice(0, 135).join(''));
+          if (extra) html += '<span hidden>' + crEsc(chars.slice(135).join('')) + '</span><button type="button" class="cr-read" aria-expanded="false" onclick="crExpandCaption(this)">Read more</button>';
+          html += '</div>';
           html += '<span class="cr-post-fig reach num' + (figs.reach ? '' : ' empty') + '">' + (figs.reach ? crEsc(figs.reach) + '<span class="cr-m-label"> views</span>' : '–') + '</span>';
           html += '<span class="cr-post-fig inter num' + (figs.inter ? '' : ' empty') + '">' + (figs.inter ? crEsc(figs.inter) + '<span class="cr-m-label"> interactions</span>' : '–') + '</span>';
-          html += link ? '<a class="cr-post-link" href="' + crEsc(link) + '" target="_blank" rel="noopener">View →</a>' : '<span></span>';
+          html += link ? '<a class="cr-post-link" href="' + crEsc(link) + '" target="_blank" rel="noopener" aria-label="View post on ' + crEsc(s.platform) + ' ' + crEsc(s.date || '') + '">View post ↗</a>' : '<span></span>';
           html += '</div>';
         });
         html += '</div>';
@@ -2172,6 +2236,13 @@
         inter: inter ? crCompactNumber(inter) : '',
         visits: visits ? crCompactNumber(visits) : ''
       };
+    }
+
+    function crExpandCaption(btn) {
+      var more = btn.previousElementSibling;
+      more.hidden = !more.hidden;
+      btn.setAttribute('aria-expanded', String(!more.hidden));
+      btn.textContent = more.hidden ? 'Read more' : 'Show less';
     }
 
     function crShowAllPosts(btn) {
@@ -2373,14 +2444,21 @@
       var h = Math.round(m / 60); if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
       var d = new Date(iso); return d.getDate() + ' ' + SS_MONTHS[d.getMonth()].slice(0, 3);
     }
+    // A receipt confirms delivery only. Marketing decides whether to apply corrections.
+    function scReceipt(a, flag) {
+      var waiting = /^(pending|conflict)$/.test(a.state) || (!a.state && a.answer === 'change');
+      var label = waiting ? 'Waiting for marketing' : 'Answer received';
+      return '<span class="' + (waiting ? 'sc-wait' : 'sc-done') + '"><strong>' + label + '</strong> · ' +
+        crEsc(scDescribe(a, flag)) + ' · ' + crEsc(a.name) + ', ' + crEsc(scAgo(a.at)) + '</span>';
+    }
     function scDescribe(a, flag) {
       if (a.answer === 'still') return a.note ? 'Still right, note updated' : 'Still right';
-      if (a.answer === 'fine') return a.state === 'pending' ? 'Fine to post now · waits for marketing' : 'Fine to post now';
+      if (a.answer === 'fine') return 'Fine to post';
       var bits = [];
       if (a.newFlag && a.newFlag !== flag) bits.push(a.newFlag === 'fine' ? 'fine to post' : 'change to ' + a.newFlag);
       if (a.status) bits.push(a.status);
       if (a.price) bits.push('price ' + a.price);
-      return 'Change sent: ' + (bits.join(', ') || 'note') + ' · waits for marketing';
+      return bits.join(', ') || 'Note sent';
     }
     function scDate(uk) { var d = ssParseDate(uk); return d ? d.getDate() + ' ' + SS_MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear() : uk; }
     function scSetName(v) {
@@ -2460,15 +2538,15 @@
         (scState.open === '__add' ? '' : '<button type="button" class="sc-b"' + (scState.name ? '' : ' disabled title="Choose your name first"') + ' onclick="scOpen(\'__add\')">Flag a home</button>') + '</div>';
       asked.forEach(function(it) {
         var a = latest[it.propertyId];
-        html += '<div class="sc-add-done"><b>' + ssHome(it.propertyName || it.propertyId, it.url) + '</b><span class="sc-wait">✓ Flag as ' + crEsc(a.newFlag) + ' · ' + crEsc(a.name) + ', ' + crEsc(scAgo(a.at)) + ' · waits for marketing</span>' + (a.note ? '<span class="sc-note">“' + crEsc(a.note) + '”</span>' : '') + '</div>';
+        html += '<div class="sc-add-done"><b>' + ssHome(it.propertyName || it.propertyId, it.url) + '</b>' + scReceipt(a, '') + (a.note ? '<span class="sc-note">“' + crEsc(a.note) + '”</span>' : '') + '</div>';
       });
       if (scState.open === '__add') {
-        html += '<div class="sc-form" id="sc-form-__add"><label>Which home?</label><select data-k="home"><option value="">Choose a home…</option>';
+        html += '<div class="sc-form" id="sc-form-__add"><label for="sc-home-choice">Which home?</label><select id="sc-home-choice" data-k="home"><option value="">Choose a home…</option>';
         others.forEach(function(it) { if (!latest[it.propertyId]) html += '<option value="' + crEsc(it.propertyId) + '">' + crEsc(it.propertyName || it.propertyId) + (it.price ? ' · ' + crEsc(it.price) : '') + '</option>'; });
         html += '</select><label>Which flag?</label><div class="sc-opts">';
-        SC_FLAGS.forEach(function(f) { html += '<button type="button" class="sc-o' + (scState.form.flag === f ? ' on' : '') + '" data-f="' + crEsc(f) + '" onclick="scPick(' + crEsc(JSON.stringify(f)) + ')">' + crEsc(f) + '</button>'; });
-        html += '</div><p class="sc-means" id="sc-means">' + crEsc(SC_MEANS[scState.form.flag] || 'Hover or tap an option to see what it means.') + '</p>';
-        html += '<label>Why?</label><textarea data-k="note" rows="2" placeholder="e.g. Vendor has asked for no social posts until the spring"></textarea>';
+        SC_FLAGS.forEach(function(f) { html += '<button type="button" class="sc-o' + (scState.form.flag === f ? ' on' : '') + '" aria-pressed="' + (scState.form.flag === f) + '" data-f="' + crEsc(f) + '" onclick="scPick(' + crEsc(JSON.stringify(f)) + ')">' + crEsc(f) + '</button>'; });
+        html += '</div><p class="sc-means" id="sc-means">' + crEsc(SC_MEANS[scState.form.flag] || 'Choose an option to see what it means.') + '</p>';
+        html += '<label for="sc-why">Why?</label><textarea id="sc-why" data-k="note" rows="2" placeholder="e.g. Vendor has asked for no social posts until the spring"></textarea>';
         html += '<div class="sc-acts" style="justify-content:flex-start"><button type="button" class="sc-b pri" onclick="scSaveAdd(this)">Send to marketing</button><button type="button" class="sc-b" onclick="scOpen(\'__add\')">Cancel</button></div></div>';
       }
       return html + '</div>';
@@ -2476,8 +2554,8 @@
     function scPick(flag) {
       scState.form.flag = scState.form.flag === flag ? '' : flag;
       var root = document.getElementById('sc-form-' + scState.open);
-      if (root) root.querySelectorAll('.sc-o').forEach(function(b) { b.classList.toggle('on', b.getAttribute('data-f') === scState.form.flag); });
-      var m = document.getElementById('sc-means'); if (m) m.textContent = SC_MEANS[scState.form.flag] || 'Hover or tap an option to see what it means.';
+      if (root) root.querySelectorAll('.sc-o').forEach(function(b) { b.classList.toggle('on', b.getAttribute('data-f') === scState.form.flag); b.setAttribute('aria-pressed', String(b.classList.contains('on'))); });
+      var m = document.getElementById('sc-means'); if (m) m.textContent = SC_MEANS[scState.form.flag] || 'Choose an option to see what it means.';
     }
 
     function scRows(list, latest, closed, optional) {
@@ -2488,7 +2566,7 @@
         var g = list.filter(function(it) { return it.flag === f; });
         if (!g.length) return;
         var done = g.filter(function(it) { return latest[it.propertyId]; }).length;
-        grouped.push({ head: '<div class="sc-group"><b>' + crEsc(f) + '</b><span>' + g.length + (g.length === 1 ? ' home' : ' homes') + (done ? ' · ' + done + ' checked' : '') + '</span><em>' + crEsc(SC_MEANS[f] || '') + '</em></div>' });
+        grouped.push({ head: '<div class="sc-group"><b>' + crEsc(f) + '</b><span>' + g.length + (g.length === 1 ? ' home' : ' homes') + (done ? ' · ' + done + ' answered' : '') + '</span><em>' + crEsc(SC_MEANS[f] || '') + '</em></div>' });
         g.forEach(function(it) { grouped.push(it); });
       });
       grouped.forEach(function(it) {
@@ -2497,23 +2575,23 @@
         var daysN = it.days != null ? it.days : ((String(it.reason || '').match(/(\d+) days/) || [])[1]);
         html += '<div class="sc-home' + (a ? ' answered' : '') + '"><div class="sc-main"><b>' + ssHome(it.propertyName || it.propertyId, it.url) + '</b><div class="sc-meta"><span class="sc-fl sc-tip" tabindex="0"' + scTip(it.flag) + '>' + crEsc(it.flag) + '</span>';
         if (it.note) html += '<span class="sc-note">“' + crEsc(it.note) + '”</span>';
-        if (a) html += '<span class="' + (a.answer === 'change' ? 'sc-wait' : 'sc-done') + '">✓ ' + crEsc(scDescribe(a, it.flag)) + ' · ' + crEsc(a.name) + ', ' + crEsc(scAgo(a.at)) + '</span>';
+        if (a) html += scReceipt(a, it.flag);
         html += '</div></div><div class="sc-since">' + (it.setDate ? '<span><span class="sc-since-l">' + (optional ? 'Confirmed ' : 'Flagged ') + '</span>' + crEsc(scDate(it.setDate)) + '</span>' : '<span>—</span>') + (optional ? (it.setBy ? '<em>by ' + crEsc(/@/.test(it.setBy) ? 'Marketing' : it.setBy) + '</em>' : '') + (it.reviewDate ? '<em>review ' + crEsc(scDate(it.reviewDate)) + '</em>' : '') : (daysN ? '<b>' + crEsc(String(daysN)) + ' days</b>' : '')) + '</div>';
         if (!closed) {
           var dis = scState.name ? '' : ' disabled title="Choose your name first"';
-          html += '<div class="sc-acts"><button type="button" class="sc-b' + (a && a.answer === 'still' ? ' ok' : '') + '"' + dis + ' onclick="scStill(' + crEsc(JSON.stringify(it.propertyId)) + ', this)">' + (a && a.answer === 'still' ? '✓ Still right' : 'Still right') + '</button>';
-          html += '<button type="button" class="sc-b' + (open ? ' pri' : '') + '"' + dis + ' onclick="scOpen(' + crEsc(JSON.stringify(it.propertyId)) + ')">Something’s changed</button></div>';
+          html += '<div class="sc-acts"><button type="button" class="sc-b' + (a && a.answer === 'still' && !/^(pending|conflict)$/.test(a.state) ? ' ok' : '') + '"' + dis + ' onclick="scStill(' + crEsc(JSON.stringify(it.propertyId)) + ', this)">' + 'Still right</button>';
+          html += '<button type="button" class="sc-b" aria-expanded="' + open + '"' + dis + ' onclick="scOpen(' + crEsc(JSON.stringify(it.propertyId)) + ')">Something’s changed</button></div>';
         }
         if (open) {
           var pid = crEsc(JSON.stringify(it.propertyId));
-          html += '<div class="sc-form" id="sc-form-' + crEsc(it.propertyId) + '"><label>What should it be?</label><div class="sc-opts">';
+          html += '<div class="sc-form" id="sc-form-' + crEsc(it.propertyId) + '"><b class="sc-editing">' + crEsc(it.propertyName || it.propertyId) + ' · ' + crEsc(it.flag) + '</b><strong>What should it be?</strong><div class="sc-opts">';
           [['fine', 'Fine to post now (remove the flag)'], ['keep', 'Keep ' + it.flag + ', just update the note']].concat(SC_FLAGS.filter(function(f) { return f !== it.flag; }).map(function(f) { return [f, f]; })).forEach(function(o) {
-            html += '<button type="button" class="sc-o' + (scState.form.flag === o[0] ? ' on' : '') + '" data-f="' + crEsc(o[0]) + '" onclick="scPick(' + crEsc(JSON.stringify(o[0])) + ')">' + crEsc(o[1]) + '</button>';
+            html += '<button type="button" class="sc-o' + (scState.form.flag === o[0] ? ' on' : '') + '" aria-pressed="' + (scState.form.flag === o[0]) + '" data-f="' + crEsc(o[0]) + '" onclick="scPick(' + crEsc(JSON.stringify(o[0])) + ')">' + crEsc(o[1]) + '</button>';
           });
-          html += '</div><p class="sc-means" id="sc-means">' + crEsc(SC_MEANS[scState.form.flag] || 'Hover or tap an option to see what it means.') + '</p><label>Anything else wrong? (optional)</label><div class="sc-two"><select data-k="status"><option value="">Status: ' + crEsc(it.status || 'as now') + ' (no change)</option>';
+          html += '</div><p class="sc-means" id="sc-means">' + crEsc(SC_MEANS[scState.form.flag] || 'Choose an option to see what it means.') + '</p><div class="sc-two"><label>Status (optional)<select data-k="status"><option value="">' + crEsc(it.status || 'as now') + ' (no change)</option>';
           ['For Sale', 'Sale Agreed', 'Sold', 'Withdrawn'].filter(function(x) { return x !== it.status; }).forEach(function(x) { html += '<option>' + x + '</option>'; });
-          html += '</select><input data-k="price" type="text" placeholder="New price (now ' + crEsc(it.price || '—') + ')"></div>';
-          html += '<textarea data-k="note" rows="2" placeholder="Note for marketing (optional)"></textarea>';
+          html += '</select></label><label>New price (optional)<span>Current price ' + crEsc(it.price || '—') + '</span><input data-k="price" type="text"></label></div>';
+          html += '<label>Note for marketing (optional)<textarea data-k="note" rows="2"></textarea></label><span>Press Save to send your correction.</span>';
           html += '<div class="sc-acts" style="justify-content:flex-start"><button type="button" class="sc-b pri" onclick="scSave(' + pid + ', this)">Save</button><button type="button" class="sc-b" onclick="scOpen(' + pid + ')">Cancel</button></div></div>';
         }
         html += '</div>';
@@ -2533,19 +2611,25 @@
           var any = sc.items.concat(sc.others || []).some(function(it) { return it.office === o; });
           if (!any) return;
           var n = mine.filter(function(it) { return latest[it.propertyId]; }).length;
-          html += '<button type="button" class="sc-off" onclick="ssSetOffice(' + crEsc(JSON.stringify(o)) + ')"><b>' + crEsc(displayOffice(o)) + '</b><span>' + (mine.length ? mine.length + (mine.length === 1 ? ' home' : ' homes') + ' · ' + (n === mine.length ? 'all checked' : n + ' checked') : 'nothing due · flag a home') + '</span></button>';
+          html += '<button type="button" class="sc-off" onclick="ssSetOffice(' + crEsc(JSON.stringify(o)) + ')"><b>' + crEsc(displayOffice(o)) + '</b><span>' + (mine.length ? mine.length + (mine.length === 1 ? ' home' : ' homes') + ' · ' + (n === mine.length ? 'all answered' : n + ' answered') : 'nothing due · flag a home') + '</span></button>';
         });
         return html + '</div></div></section>';
       }
       var all = sc.items.filter(function(it) { return it.office === ssState.office; });
       var items = all.filter(function(it) { return it.due !== false; }), also = all.filter(function(it) { return it.due === false; });
       var canAdd = (sc.others || []).some(function(it) { return it.office === ssState.office; });
-      if (!items.length && !also.length && !canAdd) return '';
+      if (!items.length && !also.length && !canAdd) return html + '<p>Nothing due for this office.</p></div></section>';
       var answered = items.filter(function(it) { return latest[it.propertyId]; }).length;
       items = items.slice().sort(function(a, b) { return (latest[a.propertyId] ? 1 : 0) - (latest[b.propertyId] ? 1 : 0); });
-      html += '<div class="sc-head"><div><h2 class="cr-h2">' + (ssData.checkOnly ? crEsc(displayOffice(ssState.office)) + ' homes' : 'Check your homes') + '</h2><p class="cr-muted" style="margin:6px 0 0; max-width:640px;">These ' + crEsc(displayOffice(ssState.office)) + ' ' + (items.length ? 'homes are flagged, so they get no social posts (and some no PR). Is each still right?' + (dueLabel ? ' Answers by <b>' + crEsc(dueLabel) + '</b>.' : '') + ' Marketing approves any bigger change.' : 'homes have no flags due a check right now, so there’s nothing to answer. If one of your homes should be flagged (no social posts or no PR), use <b>Flag another home</b> below.') + '</p><p class="cr-muted" style="margin:6px 0 0; max-width:640px; font-size:13px;">Homes come up for checking 90 days after their flag was last confirmed' + (also.length ? '; the ' + also.length + ' checked more recently are listed at the bottom' : '') + '.</p></div>';
-      if (items.length) html += '<div class="sc-prog"><b>' + answered + ' of ' + items.length + '</b>checked<div class="sc-bar"><i style="width:' + Math.round(100 * answered / items.length) + '%"></i></div></div>';
+      html += '<div class="sc-head"><div><h2 class="cr-h2">' + crEsc(displayOffice(ssState.office)) + '</h2>' +
+        (items.length ? (dueLabel && !closed ? '<strong>Answer by ' + crEsc(dueLabel) + '</strong>' : '') : '<p>Nothing due for this office.</p>') + '</div>';
+      if (items.length) html += '<div class="sc-prog"><b>' + answered + ' of ' + items.length + '</b> answered<div class="sc-bar"><i style="width:' + Math.round(100 * answered / items.length) + '%"></i></div></div>';
       html += '</div>';
+      if (items.length || !ssData.checkOnly) {
+        html += '<div class="sc-jump">' +
+          (items.length ? '<button type="button" class="sc-b' + (!closed && answered < items.length ? ' pri' : '') + '" onclick="scGoToCheck()">' + (closed || answered === items.length ? 'Review answers' : 'Check homes') + '</button>' : '') +
+          (ssData.checkOnly ? '' : '<button type="button" class="sc-b" onclick="scJump(&quot;ss-coming&quot;)">See schedule</button>') + '</div>';
+      }
       if (closed) html += '<p class="cr-muted" style="margin:12px 0 0;"><b>This check closed on ' + crEsc(dueLabel) + '.</b> Thanks to everyone who answered.</p>';
       else {
         var names = (sc.staff && sc.staff[ssState.office]) || [];
@@ -2564,14 +2648,14 @@
         if (!scState.name) html += '<p class="sc-hint">Choose your name above to answer.</p>';
         if (scState.msg) html += '<p class="sc-msg" role="alert">' + crEsc(scState.msg) + '</p>';
       }
-      if (items.length) html += '<div class="sc-colhead"><span>Home</span><span>Flagged since</span><span></span></div>';
+      if (items.length) html += '<div id="sc-homes" tabindex="-1"><p class="cr-muted">Check each flag. Marketing reviews corrections. Homes come up for review after 90 days.</p><div class="sc-colhead"><span>Home</span><span>Flagged since</span><span></span></div></div>';
       html += scRows(items, latest, closed, false);
       if (also.length) {
         var alsoDone = also.filter(function(it) { return latest[it.propertyId]; }).length;
         html += '<details class="sc-also"' + (scState.alsoOpen ? ' open' : '') + ' ontoggle="scState.alsoOpen=this.open"><summary><b>Also flagged, checked recently (' + also.length + ')</b><span>Nothing needed unless something’s changed' + (alsoDone ? ' · ' + alsoDone + ' answered' : '') + '</span></summary>' + scRows(also, latest, closed, true) + '</details>';
       }
       if (!closed) html += scAddSection(sc, latest);
-      if (!closed && items.length) html += '<div class="sc-saved"><span><b>✓ Saved as you go</b> · ' + answered + ' of ' + items.length + ' checked · ' + (items.length - answered) + ' to go</span><span>' + (answered === items.length ? 'All done, thank you!' : 'Colleagues’ answers appear here too') + '</span></div>';
+      if (!closed && items.length) html += '<div class="sc-saved"><span>' + answered + ' of ' + items.length + ' answered · ' + (items.length - answered) + ' to go</span><span>' + (answered === items.length ? 'Thank you for your answers' : 'Colleagues’ answers appear here too') + '</span></div>';
       return html + '</div></section>';
     }
 
@@ -2584,6 +2668,13 @@
       var container = document.querySelector('.container');
       if (container) { container.style.maxWidth = 'none'; container.style.margin = '0'; }
       ssRender();
+    }
+    function scJump(id) {
+      var el = document.getElementById(id);
+      if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'start' }); }
+    }
+    function scGoToCheck() {
+      scJump(!scClosed() && !scState.name ? 'sc-name' : 'sc-homes');
     }
     function ssSetOffice(office) { ssState.office = office; ssRender(); }
     function ssToggleFlag(flag) { ssState.flag = ssState.flag === flag ? '' : flag; ssRender(); }
@@ -2643,7 +2734,8 @@
       push = push.map(function(p) { return { p: p, status: pushStatus(p) }; }).sort(function(a, b) { return a.status.rank - b.status.rank; });
       var unbooked = push.filter(function(x) { return x.status.rank < 5; }).length;
 
-      var html = '<div class="cr">';
+      var check = scSection();
+      var html = '<div class="cr' + (check ? ' cr-check' : '') + '">';
       html += '<header class="cr-hero"><div class="cr-wrap">';
       html += '<div class="cr-top"><div>' + CR_LOGO_SVG + '<div class="cr-logo-sub" style="margin-top:10px;">' + (d.checkOnly ? 'Flagged homes check' : 'Social schedule') + ' · for Finest sales teams</div></div>';
       html += '<div class="cr-actions"><button type="button" class="cr-btn" onclick="window.print()">Save as PDF</button></div></div>';
@@ -2662,10 +2754,19 @@
       ['All offices'].concat(d.offices || []).forEach(function(o) {
         // A check on its own: only offices with homes to check.
         if (d.checkOnly && o !== 'All offices' && !(d.staffCheck.items || []).concat(d.staffCheck.others || []).some(function(it) { return it.office === o; })) return;
-        html += '<button type="button" class="ms-office' + (o === ssState.office ? ' on' : '') + '" onclick="ssSetOffice(' + crEsc(JSON.stringify(o)) + ')">' + crEsc(displayOffice(o)) + '</button>';
+        html += '<button type="button" class="ms-office' + (o === ssState.office ? ' on' : '') + '" aria-pressed="' + (o === ssState.office) + '" onclick="ssSetOffice(' + crEsc(JSON.stringify(o)) + ')">' + crEsc(displayOffice(o)) + '</button>';
       });
       html += '</div>';
+      if (check) {
+        html += '<select class="sc-office-select" aria-label="Office" onchange="ssSetOffice(this.value)">';
+        ['All offices'].concat(d.offices || []).forEach(function(o) {
+          if (d.checkOnly && o !== 'All offices' && !(d.staffCheck.items || []).concat(d.staffCheck.others || []).some(function(it) { return it.office === o; })) return;
+          html += '<option value="' + crEsc(o) + '"' + (o === ssState.office ? ' selected' : '') + '>' + crEsc(displayOffice(o)) + '</option>';
+        });
+        html += '</select>';
+      }
       html += '</div></header><main class="cr-wrap cr-main">';
+      html += check;
 
       // At a glance
       if (!d.checkOnly) html += '<section class="cr-section"><div class="cr-kpis ss-kpis">';
@@ -2678,7 +2779,6 @@
       });
       if (!d.checkOnly) html += '</div></section>';
 
-      html += scSection();
       if (d.checkOnly) {
         html += '<p class="cr-muted" style="font-size:13px;">Internal use only.</p></main></div>';
         (document.querySelector('.container') || document.body).innerHTML = html;
@@ -2687,7 +2787,7 @@
       }
 
       // Coming up
-      html += '<section class="cr-section" id="ss-coming"><h2 class="cr-h2">Coming up</h2><div class="ss-list">';
+      html += '<section class="cr-section" id="ss-coming" tabindex="-1"><h2 class="cr-h2">Coming up</h2><div class="ss-list">';
       if (!days.length) html += '<div class="ss-empty">Nothing is planned' + (all ? '' : ' for ' + crEsc(displayOffice(ssState.office)) + ' homes') + ' yet.</div>';
       // Weeks run Monday to Sunday. The next 14 days show first; later posts on request.
       var weekStart = function(dt) { var x = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x.getTime(); };
@@ -2769,7 +2869,7 @@
         html += '<p class="cr-muted" style="margin:6px 0 0;">Flagged homes get no social posts, and some no PR either. Please check your homes here are still right, so nothing misses out. Tap a group to see its homes.</p></div>';
         html += '<div class="ss-flags">';
         flags.forEach(function(f) {
-          html += '<button type="button" class="ss-flag' + (ssState.flag === f.key ? ' on' : '') + '" onclick="ssToggleFlag(' + crEsc(JSON.stringify(f.key)) + ')"><b>' + crEsc(f.label) + '</b>';
+          html += '<button type="button" class="ss-flag' + (ssState.flag === f.key ? ' on' : '') + '" aria-pressed="' + (ssState.flag === f.key) + '" onclick="ssToggleFlag(' + crEsc(JSON.stringify(f.key)) + ')"><b>' + crEsc(f.label) + '</b>';
           html += '<span class="cr-kpi-value num">' + f.rows.length + '</span><span class="ss-muted">' + crEsc(f.meaning) + '</span></button>';
         });
         html += '</div>';
