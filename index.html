@@ -2305,7 +2305,7 @@
     // ===== Staff check of flagged homes (on the schedule link) =====
     // Each answer saves as it's tapped; colleagues' answers appear within
     // seconds. Marketing applies them (or approves the bigger changes).
-    var scState = { name: '', other: '', byOffice: {}, answers: [], open: '', form: {}, busy: false, timer: null, seq: 0, mine: [] };
+    var scState = { name: '', other: '', byOffice: {}, answers: [], open: '', form: {}, busy: false, timer: null, seq: 0, refreshRequest: 0, refreshFailed: false, mine: [] };
     // Test mode (&test=1 on the link): everything works, nothing is saved.
     var SC_TEST = /[?&]test=1(&|$)/.test(window.location.search);
     function scLocalOnly() { return !!window.PREVIEW_REPORT || SC_TEST; }
@@ -2335,20 +2335,31 @@
       scState.mine = scState.mine.filter(function(a) { return !have[key(a)] && Date.now() - new Date(a.at).getTime() < 5 * 60000; });
       return (list || []).concat(scState.mine);
     }
+    function scRefreshWarning() {
+      return scState.refreshFailed ? '<div class="sc-msg">Couldn’t refresh answers. Some replies may be missing. <button type="button" class="sc-b" onclick="scLoadAnswers()">Retry</button></div>' : '';
+    }
     function scLoadAnswers() {
-      if (scLocalOnly()) return;
-      var seq = scState.seq;
+      if (scLocalOnly() || scState.busy) return;
+      var seq = scState.seq, request = ++scState.refreshRequest;
       var done = function(r) {
-        if (!r || !r.success) return;
-        if (seq !== scState.seq || scState.busy) return; // a save happened meanwhile: this list is older
+        if (seq !== scState.seq || scState.busy || request !== scState.refreshRequest) return;
+        scState.refreshFailed = !r || !r.success || !Array.isArray(r.answers);
+        // Update only the notice while a colleague is typing a correction.
+        var notice = document.getElementById('sc-refresh');
+        if (notice) notice.innerHTML = scRefreshWarning();
+        if (scState.refreshFailed) return;
         scState.answers = scMerge(r.answers);
         var a = document.activeElement;
-        if (scState.open || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) return; // don't redraw while someone is typing
+        if (scState.open || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) return;
         ssRender();
       };
-      if (window.google && google.script && google.script.run) { google.script.run.withSuccessHandler(done).getStaffCheckAnswers(reportToken); return; }
+      var failed = function() { done(null); };
+      if (window.google && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(done).withFailureHandler(failed).getStaffCheckAnswers(reportToken);
+        return;
+      }
       fetch(REPORT_DATA_URL + '?format=json&answers=1&token=' + encodeURIComponent(reportToken) + '&_=' + Date.now(), { credentials: 'omit', redirect: 'follow', cache: 'no-store' })
-        .then(function(r) { return r.json(); }).then(done).catch(function() {});
+        .then(function(r) { return r.json(); }).then(done).catch(failed);
     }
     function scLatest() {
       var by = {};
@@ -2415,6 +2426,7 @@
         var saved = (r.answers || []).some(function(a) { return a.propertyId === payload.propertyId && nm(a.name) === nm(payload.name) && a.answer === payload.answer; });
         if (!saved && !scLocalOnly()) { fail('That answer didn’t reach marketing. Please try again in a moment.'); return; }
         if (!scLocalOnly()) scState.mine.push({ propertyId: payload.propertyId, name: String(payload.name).replace(/\s+/g, ' ').trim(), answer: payload.answer, newFlag: payload.newFlag || '', status: payload.status || '', price: payload.price || '', note: payload.note || '', at: new Date().toISOString() });
+        scState.refreshFailed = false;
         scState.answers = scMerge(r.answers || scState.answers); scState.open = ''; scState.msg = '';
         ssRender();
       };
@@ -2513,7 +2525,7 @@
       if (!sc || !sc.items || !sc.items.length) return '';
       var latest = scLatest(), closed = scClosed(), due = new Date(sc.due);
       var dueLabel = isNaN(due) ? '' : SS_DAYS[due.getDay()].slice(0, 3) + ' ' + due.getDate() + ' ' + SS_MONTHS[due.getMonth()].slice(0, 3);
-      var html = '<section class="cr-section" id="sc-check">' + (SC_TEST ? '<div class="sc-test">Test mode: nothing you do here is saved. Remove “&amp;test=1” from the link to answer for real.</div>' : '') + '<div class="sc-box">';
+      var html = '<section class="cr-section" id="sc-check">' + (SC_TEST ? '<div class="sc-test">Test mode: nothing you do here is saved. Remove “&amp;test=1” from the link to answer for real.</div>' : '') + '<div class="sc-box"><div id="sc-refresh" role="status">' + scRefreshWarning() + '</div>';
       if (ssState.office === 'All offices') {
         html += '<div class="sc-head"><div><h2 class="cr-h2">Check your homes</h2><p class="cr-muted" style="margin:6px 0 0;">Flagged homes get no social posts (and some no PR). Pick your office to check yours are still right' + (dueLabel ? ', by <b>' + crEsc(dueLabel) + '</b>' : '') + '.</p></div></div><div class="sc-offices">';
         (ssData.offices || []).forEach(function(o) {
