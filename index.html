@@ -2400,8 +2400,14 @@
       if (scState.busy) return;
       if (!scState.name) { scSay('Choose your name first, at the top of the check.', btn); return; }
       payload.token = reportToken; payload.name = scState.name;
+      var label = btn && btn.textContent;
       scState.busy = true; scState.seq++; if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
-      var fail = function(msg) { scState.busy = false; if (btn) { btn.disabled = false; } scSay(msg || 'That answer wasn’t saved. Please try again.'); };
+      var fail = function(msg) {
+        scState.busy = false;
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+        // Keep the form in place so the correction can be retried without retyping.
+        scSay(msg || 'That answer wasn’t saved. Please try again.', btn);
+      };
       var done = function(r) {
         scState.busy = false; scState.seq++;
         if (!r || !r.success) { fail(r && r.error); return; }
